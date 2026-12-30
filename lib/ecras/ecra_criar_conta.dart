@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'ecra_entrar.dart';
+
 // Os dois tipos de conta, com os mesmos nomes do diagrama UML.
 enum TipoUtilizador { pessoal, empresarial }
 
@@ -21,7 +23,6 @@ class _EcraCriarContaState extends State<EcraCriarConta> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(onPressed: () {}), // ainda não faz nada
         title: const Text('Criar conta'),
       ),
       body: SafeArea(
@@ -111,7 +112,16 @@ class _EcraCriarContaState extends State<EcraCriarConta> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text('Já tens conta?'),
-                  TextButton(onPressed: () {}, child: const Text('Entrar')),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute<void>(
+                          builder: (context) => const EcraEntrar(),
+                        ),
+                      );
+                    },
+                    child: const Text('Entrar'),
+                  ),
                 ],
               ),
             ],

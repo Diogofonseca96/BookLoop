@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'ecra_criar_conta.dart';
+
 class EcraEntrar extends StatelessWidget {
   const EcraEntrar({super.key});
 
@@ -39,7 +41,13 @@ class EcraEntrar extends StatelessWidget {
               child: const Text('Entrar'),
             ),
             OutlinedButton(
-              onPressed: (){},
+              onPressed: () {
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute<void>(
+                    builder: (context) => const EcraCriarConta(),
+                  ),
+                );
+              },
               child: const Text('Criar conta'),
             ),
           ],

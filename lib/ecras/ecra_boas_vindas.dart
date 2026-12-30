@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'ecra_criar_conta.dart';
 import 'ecra_entrar.dart';
 
 class EcraBoasVindas extends StatelessWidget {
@@ -31,15 +32,11 @@ class EcraBoasVindas extends StatelessWidget {
                       minimumSize: const Size(0, 48),
                     ),
                     onPressed: () {
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'O registo ainda não está disponível.',
-                            ),
-                          ),
-                        );
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (context) => const EcraCriarConta(),
+                        ),
+                      );
                     },
                     child: const Text('Criar conta'),
                   ),
