@@ -34,7 +34,7 @@ class EcraDetalheLivro extends StatelessWidget {
             height: 220,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Colors.grey.shade200,
+              color: Theme.of(context).colorScheme.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(8),
             ),
             child: const Icon(Icons.menu_book, size: 72),
